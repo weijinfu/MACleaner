@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420">
+  <defs>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.18"/>
+    </filter>
+    <style>
+      .title { font: 700 28px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; fill: #f7f9ff; }
+      .subtitle { font: 500 16px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; fill: #9da8c4; }
+      .label { font: 700 18px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; fill: #dfe6ff; }
+      .note { font: 500 14px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; fill: #8c97b3; }
+      .glyph-dark { fill: none; stroke: #eff3ff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+      .glyph-light { fill: none; stroke: #111827; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+      .solid-dark { fill: #eff3ff; }
+      .solid-light { fill: #111827; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="420" rx="28" fill="#0b1220"/>
+  <text x="44" y="58" class="title">MACleaner Menu Bar Icon Options</text>
+  <text x="44" y="86" class="subtitle">Small monochrome designs for the macOS menu bar. Choose A, B, C, or D.</text>
+
+  <g transform="translate(44 124)">
+    <rect width="1032" height="104" rx="24" fill="#111a2e" stroke="#2b3857"/>
+    <text x="24" y="36" class="label">Dark menu bar</text>
+
+    <g transform="translate(210 20)" filter="url(#softShadow)">
+      <text x="-70" y="40" class="label">A</text>
+      <g transform="translate(0 0)">
+        <path class="glyph-dark" d="M42 6 L30 42"/>
+        <path class="glyph-dark" d="M20 38 Q42 38 52 54"/>
+        <path class="glyph-dark" d="M18 44 Q32 58 50 62"/>
+        <path class="glyph-dark" d="M16 52 Q24 62 38 66"/>
+      </g>
+      <text x="-96" y="84" class="note">simple broom</text>
+    </g>
+
+    <g transform="translate(442 20)" filter="url(#softShadow)">
+      <text x="-70" y="40" class="label">B</text>
+      <g>
+        <path class="glyph-dark" d="M44 6 L31 42"/>
+        <path class="glyph-dark" d="M20 38 Q42 38 53 54"/>
+        <path class="glyph-dark" d="M17 47 Q30 60 48 64"/>
+        <path class="solid-dark" d="M8 14 C12 22 16 26 24 30 C16 34 12 38 8 46 C4 38 0 34 -8 30 C0 26 4 22 8 14 Z"/>
+      </g>
+      <text x="-108" y="84" class="note">broom + sparkle</text>
+    </g>
+
+    <g transform="translate(674 20)" filter="url(#softShadow)">
+      <text x="-70" y="40" class="label">C</text>
+      <g>
+        <path class="glyph-dark" d="M11 44 C20 20 44 13 60 28"/>
+        <path class="glyph-dark" d="M58 28 L62 11"/>
+        <path class="glyph-dark" d="M58 28 L42 26"/>
+        <path class="glyph-dark" d="M18 52 Q33 65 54 59"/>
+      </g>
+      <text x="-96" y="84" class="note">clean sweep</text>
+    </g>
+
+    <g transform="translate(906 20)" filter="url(#softShadow)">
+      <text x="-70" y="40" class="label">D</text>
+      <g>
+        <path class="glyph-dark" d="M32 8 C47 12 58 22 58 38 C58 54 45 64 32 70 C19 64 6 54 6 38 C6 22 17 12 32 8 Z"/>
+        <path class="glyph-dark" d="M42 21 L30 53"/>
+        <path class="glyph-dark" d="M22 49 Q35 50 43 59"/>
+      </g>
+      <text x="-112" y="84" class="note">safe cleaner</text>
+    </g>
+  </g>
+
+  <g transform="translate(44 264)">
+    <rect width="1032" height="104" rx="24" fill="#eef2f8" stroke="#d3d9e6"/>
+    <text x="24" y="36" class="label" fill="#111827">Light menu bar</text>
+
+    <g transform="translate(210 20)">
+      <text x="-70" y="40" class="label" fill="#111827">A</text>
+      <g>
+        <path class="glyph-light" d="M42 6 L30 42"/>
+        <path class="glyph-light" d="M20 38 Q42 38 52 54"/>
+        <path class="glyph-light" d="M18 44 Q32 58 50 62"/>
+        <path class="glyph-light" d="M16 52 Q24 62 38 66"/>
+      </g>
+      <text x="-96" y="84" class="note" fill="#5f6b82">simple broom</text>
+    </g>
+
+    <g transform="translate(442 20)">
+      <text x="-70" y="40" class="label" fill="#111827">B</text>
+      <g>
+        <path class="glyph-light" d="M44 6 L31 42"/>
+        <path class="glyph-light" d="M20 38 Q42 38 53 54"/>
+        <path class="glyph-light" d="M17 47 Q30 60 48 64"/>
+        <path class="solid-light" d="M8 14 C12 22 16 26 24 30 C16 34 12 38 8 46 C4 38 0 34 -8 30 C0 26 4 22 8 14 Z"/>
+      </g>
+      <text x="-108" y="84" class="note" fill="#5f6b82">broom + sparkle</text>
+    </g>
+
+    <g transform="translate(674 20)">
+      <text x="-70" y="40" class="label" fill="#111827">C</text>
+      <g>
+        <path class="glyph-light" d="M11 44 C20 20 44 13 60 28"/>
+        <path class="glyph-light" d="M58 28 L62 11"/>
+        <path class="glyph-light" d="M58 28 L42 26"/>
+        <path class="glyph-light" d="M18 52 Q33 65 54 59"/>
+      </g>
+      <text x="-96" y="84" class="note" fill="#5f6b82">clean sweep</text>
+    </g>
+
+    <g transform="translate(906 20)">
+      <text x="-70" y="40" class="label" fill="#111827">D</text>
+      <g>
+        <path class="glyph-light" d="M32 8 C47 12 58 22 58 38 C58 54 45 64 32 70 C19 64 6 54 6 38 C6 22 17 12 32 8 Z"/>
+        <path class="glyph-light" d="M42 21 L30 53"/>
+        <path class="glyph-light" d="M22 49 Q35 50 43 59"/>
+      </g>
+      <text x="-112" y="84" class="note" fill="#5f6b82">safe cleaner</text>
+    </g>
+  </g>
+</svg>
