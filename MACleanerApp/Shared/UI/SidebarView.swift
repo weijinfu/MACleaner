@@ -47,7 +47,7 @@ struct SidebarView: View {
             }
             .padding(14)
         }
-        .frame(minWidth: 224, idealWidth: 236, maxWidth: 248, maxHeight: .infinity)
+        .frame(minWidth: 212, idealWidth: 224, maxWidth: 236, maxHeight: .infinity)
         .background(MACleanerTheme.sidebarBackground)
         .overlay(alignment: .trailing) {
             Rectangle()
@@ -83,7 +83,7 @@ struct SidebarView: View {
             .help(AppText.settings(language))
         }
         .padding(.horizontal, 16)
-        .padding(.top, 70)
+        .padding(.top, 20)
         .padding(.bottom, 16)
         .accessibilityElement(children: .combine)
     }

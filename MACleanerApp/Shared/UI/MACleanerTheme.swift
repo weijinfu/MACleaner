@@ -85,18 +85,23 @@ enum MACleanerTheme {
 }
 
 struct GlassPanelModifier: ViewModifier {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
     var cornerRadius: CGFloat = 14
     var padding: CGFloat = 0
 
     func body(content: Content) -> some View {
         content
             .padding(padding)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+            .background {
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .fill(reduceTransparency ? Color(red: 0.07, green: 0.10, blue: 0.16) : Color.white.opacity(0.065))
+            }
             .overlay {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .strokeBorder(Color.white.opacity(0.12), lineWidth: 1)
             }
-            .shadow(color: Color.black.opacity(0.22), radius: 18, x: 0, y: 10)
+            .shadow(color: Color.black.opacity(0.16), radius: 10, x: 0, y: 5)
     }
 }
 
@@ -112,7 +117,7 @@ struct PosterPanelModifier: ViewModifier {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .strokeBorder(Color.white.opacity(borderOpacity), lineWidth: 1)
             }
-            .shadow(color: Color.black.opacity(shadowOpacity), radius: 34, x: 0, y: 22)
+            .shadow(color: Color.black.opacity(shadowOpacity), radius: 20, x: 0, y: 12)
     }
 }
 
@@ -135,17 +140,7 @@ struct GradientIconView: View {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: min(size * 0.24, 12), style: .continuous)
-                .fill(
-                    LinearGradient(
-                        colors: [
-                            MACleanerTheme.iconPurple,
-                            MACleanerTheme.iconMid,
-                            backgroundColor
-                        ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
+                .fill(gradient)
 
             Image(systemName: systemName)
                 .font(.system(size: size * 0.43, weight: .semibold))
@@ -154,7 +149,7 @@ struct GradientIconView: View {
                 .shadow(color: Color.black.opacity(0.20), radius: 1, x: 0, y: 1)
         }
         .frame(width: size, height: size)
-        .shadow(color: Color.black.opacity(0.22), radius: 10, x: 0, y: 5)
+        .shadow(color: backgroundColor.opacity(0.20), radius: 6, x: 0, y: 3)
     }
 }
 

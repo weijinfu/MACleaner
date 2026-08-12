@@ -32,22 +32,24 @@ public final class DuplicateDetectionService: DuplicateDetectionServicing, @unch
         AsyncThrowingStream { continuation in
             let task = Task.detached(priority: .utility) { [enumerator, metadataProvider, hashingService, maxConcurrentHashTasks] in
                 do {
-                    var bySize: [Int64: [LargeFileCandidate]] = [:]
+                    // Keep the discovery phase lightweight. Rich metadata for every file
+                    // creates a large peak on multi-million-file volumes; candidate URLs
+                    // are enough until a matching size actually needs hashing.
+                    var bySize: [Int64: [URL]] = [:]
 
                     for try await event in enumerator.enumerate(from: rootURL) {
                         try Task.checkCancellation()
                         switch event {
                         case .item(let item):
                             guard !item.isDirectory else { continue }
-                            let metadata = try await metadataProvider.metadata(for: item.url)
-                            guard metadata.logicalSize > 0 else { continue }
-                            bySize[metadata.logicalSize, default: []].append(LargeFileCandidate(
-                                url: item.url,
-                                name: metadata.localizedName,
-                                logicalSize: metadata.logicalSize,
-                                allocatedSize: metadata.allocatedSize,
-                                modifiedAt: metadata.contentModificationDate
-                            ))
+                            let size: Int64
+                            if let enumeratedSize = item.logicalSize {
+                                size = enumeratedSize
+                            } else {
+                                size = try await metadataProvider.metadata(for: item.url).logicalSize
+                            }
+                            guard size > 0 else { continue }
+                            bySize[size, default: []].append(item.url)
                         case .progress(let snapshot):
                             continuation.yield(.progress(snapshot))
                         case .skipped(let issue):
@@ -60,6 +62,7 @@ public final class DuplicateDetectionService: DuplicateDetectionServicing, @unch
                         let byHash = try await Self.hashCandidates(
                             files,
                             size: size,
+                            metadataProvider: metadataProvider,
                             hashingService: hashingService,
                             maxConcurrentHashTasks: maxConcurrentHashTasks,
                             continuation: continuation
@@ -88,8 +91,9 @@ public final class DuplicateDetectionService: DuplicateDetectionServicing, @unch
     }
 
     private static func hashCandidates(
-        _ files: [LargeFileCandidate],
+        _ files: [URL],
         size: Int64,
+        metadataProvider: any FileMetadataProviding,
         hashingService: any HashingServicing,
         maxConcurrentHashTasks: Int,
         continuation: AsyncThrowingStream<DuplicateDetectionEvent, Error>.Continuation
@@ -100,19 +104,20 @@ public final class DuplicateDetectionService: DuplicateDetectionServicing, @unch
         try await withThrowingTaskGroup(of: HashCandidateResult.self) { group in
             func enqueueNextIfPossible() {
                 guard nextIndex < files.count else { return }
-                let file = files[nextIndex]
+                let url = files[nextIndex]
                 nextIndex += 1
                 group.addTask {
                     do {
-                        let hash = try await hashingService.sha256(for: file.url)
+                        let metadata = try await metadataProvider.metadata(for: url)
+                        let hash = try await hashingService.sha256(for: url)
                         return .hashed(DuplicateFile(
-                            url: file.url,
-                            name: file.name,
+                            url: url,
+                            name: metadata.localizedName,
                             size: size,
                             hash: hash.hexDigest
                         ))
                     } catch {
-                        return .failed(file.url, error.localizedDescription)
+                        return .failed(url, error.localizedDescription)
                     }
                 }
             }

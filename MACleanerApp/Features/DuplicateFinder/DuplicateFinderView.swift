@@ -121,5 +121,6 @@ private struct DuplicateFinderContent: View {
                 viewModel.trashReport = nil
             }
         }
+        .onDisappear(perform: viewModel.cancel)
     }
 }

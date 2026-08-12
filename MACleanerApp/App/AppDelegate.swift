@@ -18,9 +18,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             window.titleVisibility = .hidden
             window.titlebarAppearsTransparent = true
             window.isMovableByWindowBackground = true
-            window.styleMask.insert(.fullSizeContentView)
+            window.styleMask.remove(.fullSizeContentView)
             window.toolbarStyle = .unifiedCompact
-            window.backgroundColor = .clear
+            window.isOpaque = true
+            window.backgroundColor = NSColor(red: 0.018, green: 0.030, blue: 0.060, alpha: 1)
         }
     }
 }

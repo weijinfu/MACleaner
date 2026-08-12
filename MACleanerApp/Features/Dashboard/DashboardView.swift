@@ -113,7 +113,7 @@ private struct DashboardContent: View {
 
     private var metricRow: some View {
         LazyVGrid(
-            columns: Array(repeating: GridItem(.flexible(minimum: 170), spacing: 12), count: 4),
+            columns: [GridItem(.adaptive(minimum: 180, maximum: 280), spacing: 12)],
             spacing: 12
         ) {
             PosterMetricCard(
@@ -182,10 +182,7 @@ private struct DashboardContent: View {
     }
 
     private var twoColumns: [GridItem] {
-        [
-            GridItem(.flexible(minimum: 360), spacing: 14),
-            GridItem(.flexible(minimum: 360), spacing: 14)
-        ]
+        [GridItem(.adaptive(minimum: 340), spacing: 14)]
     }
 
     private var storageOverviewPanel: some View {
@@ -420,7 +417,7 @@ private struct PosterDashboardPanel<Content: View>: View {
             RoundedRectangle(cornerRadius: 13, style: .continuous)
                 .strokeBorder(Color.white.opacity(0.12), lineWidth: 1)
         }
-        .shadow(color: Color.black.opacity(0.18), radius: 14, x: 0, y: 8)
+        .shadow(color: Color.black.opacity(0.12), radius: 8, x: 0, y: 4)
     }
 }
 

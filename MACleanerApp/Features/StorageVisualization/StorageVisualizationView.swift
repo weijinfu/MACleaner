@@ -67,6 +67,7 @@ private struct StorageVisualizationContent: View {
                 )
             }
         }
+        .onDisappear(perform: viewModel.cancel)
     }
 }
 

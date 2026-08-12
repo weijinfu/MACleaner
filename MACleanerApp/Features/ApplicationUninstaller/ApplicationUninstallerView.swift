@@ -155,5 +155,6 @@ private struct ApplicationUninstallerContent: View {
                 viewModel.trashReport = nil
             }
         }
+        .onDisappear(perform: viewModel.cancel)
     }
 }

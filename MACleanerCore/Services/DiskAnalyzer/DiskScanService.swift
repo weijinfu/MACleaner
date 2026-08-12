@@ -201,6 +201,7 @@ private actor ProgressBox {
     }
 
     func skip(url: URL, message: String) {
+        guard snapshotValue.skippedIssues.count < 100 else { return }
         snapshotValue.skippedIssues.append(ScanIssue(url: url, severity: .warning, message: message))
     }
 }

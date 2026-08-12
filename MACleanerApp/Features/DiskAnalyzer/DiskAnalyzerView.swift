@@ -131,5 +131,6 @@ private struct DiskAnalyzerContent: View {
                 }
             }
         }
+        .onDisappear(perform: viewModel.cancel)
     }
 }

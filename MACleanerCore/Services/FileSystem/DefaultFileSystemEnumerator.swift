@@ -33,7 +33,9 @@ public final class DefaultFileSystemEnumerator: FileSystemEnumerating, @unchecke
                     options: [.skipsHiddenFiles],
                     errorHandler: { url, error in
                         let issue = ScanIssue(url: url, severity: .warning, message: error.localizedDescription)
-                        progress.skippedIssues.append(issue)
+                        if progress.skippedIssues.count < 100 {
+                            progress.skippedIssues.append(issue)
+                        }
                         continuation.yield(.skipped(issue))
                         return true
                     }
@@ -46,7 +48,11 @@ public final class DefaultFileSystemEnumerator: FileSystemEnumerating, @unchecke
                     do {
                         try Task.checkCancellation()
                         let values = try url.resourceValues(forKeys: Set(keys))
-                        let item = FileSystemItem(url: url, isDirectory: values.isDirectory ?? false)
+                        let item = FileSystemItem(
+                            url: url,
+                            isDirectory: values.isDirectory ?? false,
+                            logicalSize: values.fileSize.map(Int64.init)
+                        )
                         progress.discoveredItemCount += 1
                         progress.processedItemCount += 1
                         progress.scannedByteCount += Int64(values.fileSize ?? 0)
@@ -61,7 +67,9 @@ public final class DefaultFileSystemEnumerator: FileSystemEnumerating, @unchecke
                         return
                     } catch {
                         let issue = ScanIssue(url: url, severity: .warning, message: error.localizedDescription)
-                        progress.skippedIssues.append(issue)
+                        if progress.skippedIssues.count < 100 {
+                            progress.skippedIssues.append(issue)
+                        }
                         continuation.yield(.skipped(issue))
                     }
                 }

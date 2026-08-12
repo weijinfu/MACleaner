@@ -97,5 +97,6 @@ private struct LargeFileScannerContent: View {
                 viewModel.trashReport = nil
             }
         }
+        .onDisappear(perform: viewModel.cancel)
     }
 }
